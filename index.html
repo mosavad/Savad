@@ -25,7 +25,8 @@ h2{font-size:clamp(2.6rem,8vw,6.5rem);line-height:.95}h2 i,h1 i,.nav__brand i,.e
 .nav.is-solid{background:rgba(10,10,10,.72);backdrop-filter:blur(14px)}
 .nav__brand{font-size:1.7rem;text-decoration:none;line-height:1}
 .nav nav{display:flex;gap:clamp(.9rem,3vw,2.2rem)}.nav nav a{text-decoration:none;font:700 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.85}.nav nav a:hover{color:var(--red);opacity:1}
-@media(max-width:560px){.nav nav a:nth-child(2),.nav nav a:nth-child(4),.nav nav a:nth-child(5){display:none}}
+@media(max-width:560px){.nav nav a:not([href="#work"]):not([href="#tools"]):not([href="#contact"]){display:none}}
+.nav nav .nav__d{display:none}@media(min-width:1025px){.nav nav .nav__d{display:inline-block}.nav nav .nav__t{display:none}}
 /* hero */
 .hero{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:var(--bg)}
 .hero__bg,.hero .jelly{object-position:62% 50%;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:50% 40%;opacity:var(--fade,1)}
@@ -404,7 +405,15 @@ section.tools>.tools__note{max-width:1300px;margin:0 auto 3rem;color:var(--mute)
 .nr__note b{color:var(--cream);font:400 1.15rem/1.3 var(--disp);letter-spacing:.06em;text-transform:uppercase;flex:none}
 .nr__cta{margin-top:1.6rem}
 @media(min-width:860px){.nr{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:3rem;align-items:start}}
-@media(max-width:859px){.nr__stage{order:-1}}
+@media(max-width:859px){.nrs-w{order:-2}.nr__stage{order:-1}}
+.nrs-w{min-width:0}
+@media(min-width:860px){
+.nr{gap:2.2rem 3rem}
+.nr__txt{grid-column:1;grid-row:1}
+.nrs-w{grid-column:2;grid-row:1;align-self:center}
+.nrc{grid-column:1/-1;grid-row:2;width:min(100%,860px);justify-self:center}
+.nrc__stage{padding-bottom:47%}.nrc__stage li{width:34%}
+}
 @media(max-width:560px){.nr__chips{grid-template-columns:1fr}.nr__note{flex-direction:column;gap:.4rem}.nr__tick span{font-size:1.05rem}}
 @media(prefers-reduced-motion:reduce){.nr__tick div,.nr__live::before{animation:none}}
 @media(min-width:1025px){
@@ -425,7 +434,7 @@ section.tools>.tools__note{max-width:1300px;margin:0 auto 3rem;color:var(--mute)
 
 <header class="nav" id="nav">
   <a class="nav__brand" href="#top">savad<i>.</i></a>
-  <nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#magazine">Magazine</a><a href="#poems">Poems</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Primary"><a href="#work">Work</a><a class="nav__d" href="#newsroom">Newsroom</a><a href="#about">About</a><a class="nav__t" href="#tools">Tools</a><a href="#magazine">Magazine</a><a href="#poems">Poems</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main id="top">
@@ -488,8 +497,8 @@ section.tools>.tools__note{max-width:1300px;margin:0 auto 3rem;color:var(--mute)
           <ul class="nr__chips"><li><b>01</b>Brand identity and visual design</li><li><b>02</b>News graphics and layouts</li><li><b>03</b>Typography and visual presentation</li><li><b>04</b>Website design</li><li><b>05</b>Social media design</li></ul>
           <a class="btn btn--red nr__cta" href="https://muzirispost.com" target="_blank" rel="noopener">Visit Muziris Post <span aria-hidden="true">→</span></a>
         </div>
+        <div class="nrs-w reveal" data-r="r"><button type="button" class="pg nrs" data-open data-group="newssite" data-title="Muziris Post website" data-cat="Website design" data-desc="The Muziris Post homepage: top stories, latest news and a clean editorial layout." data-src="newsroom-site.jpg" aria-label="Open Muziris Post website"><img src="newsroom-site.jpg" alt="Muziris Post website homepage" width="1400" height="915" loading="lazy" draggable="false"></button></div>
         <div class="nr__stage nrc reveal" data-r="s" id="nrc" tabindex="0" role="group" aria-label="Muziris Post design samples. Use the arrow keys to browse.">
-          <button type="button" class="pg nrs" data-open data-group="newssite" data-title="Muziris Post website" data-cat="Website design" data-desc="The Muziris Post homepage: top stories, latest news and a clean editorial layout." data-src="newsroom-site.jpg" aria-label="Open Muziris Post website"><img src="newsroom-site.jpg" alt="Muziris Post website homepage" width="1400" height="915" loading="lazy" draggable="false"></button>
           <div class="nrc__stage"><ul id="nrcList"><li><button type="button" class="pg" data-open data-group="news" data-title="Brand Identity" data-cat="Brand identity" data-desc="Logo, colour palette and typefaces for Muziris Post." data-src="newsroom-brand.jpg" data-label="Brand Identity" aria-label="Open Brand Identity"><img src="newsroom-brand.jpg" alt="Muziris Post brand identity board" width="1000" height="1250" loading="lazy" draggable="false"></button></li><li><button type="button" class="pg" data-open data-group="news" data-title="Typography Guide" data-cat="Typography" data-desc="The type system used across Muziris Post posters." data-src="newsroom-type.jpg" data-label="Typography Guide" aria-label="Open Typography Guide"><img src="newsroom-type.jpg" alt="Muziris Post poster typography guide" width="1000" height="1250" loading="lazy" draggable="false"></button></li><li><button type="button" class="pg" data-open data-group="news" data-title="News Poster" data-cat="Social media design" data-desc="A news poster as posted on Instagram: headline, summary, date and location." data-src="newsroom-poster.jpg" data-label="News Poster" aria-label="Open News Poster"><img src="newsroom-poster.jpg" alt="Muziris Post news poster" width="1000" height="1250" loading="lazy" draggable="false"></button></li></ul><button type="button" class="nrc__arr nrc__prev" aria-label="Previous">←</button><button type="button" class="nrc__arr nrc__next" aria-label="Next">→</button></div>
           <div class="nrc__labs" aria-hidden="true"><span></span><span class="is-c"></span><span></span></div>
           <div class="nrc__dots"><button type="button" aria-label="Show Brand Identity"></button><button type="button" aria-label="Show Typography Guide"></button><button type="button" aria-label="Show News Poster"></button></div>
