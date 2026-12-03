@@ -377,21 +377,33 @@ section.tools>.tools__note{max-width:1300px;margin:0 auto 3rem;color:var(--mute)
 .nr__chips li{display:flex;gap:.7rem;align-items:center;padding:.7rem .85rem;border:1px solid var(--line);border-radius:.8rem;background:rgba(246,236,228,.04);font:600 .86rem/1.3 var(--body);transition:.3s}
 .nr__chips li:hover{border-color:rgba(229,34,47,.6);background:rgba(229,34,47,.1);transform:translateY(-2px)}
 .nr__chips b{font:400 1.25rem/1 var(--disp);color:var(--red);letter-spacing:.04em}
-.nr__stage{position:relative;aspect-ratio:1/.98;width:100%;min-width:0}
-.nr__stage li{position:absolute}
-.nr__stage .pg{border-radius:.8rem;box-shadow:0 24px 60px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;background:#0c0c0c}
-.nr__stage .pg img{transition:none;width:100%;height:auto}.nr__stage .pg:hover img{transform:none}
-.nr__stage .pg:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 34px 80px rgba(0,0,0,.7),0 0 50px rgba(229,34,47,.25);z-index:9}
-.nr__site-s{left:0;top:0;width:90%;z-index:1}
-.nr__site-s .pg{border:1px solid var(--line)}
-.nr__site-s .pg::before{content:"muzirispost.com";display:block;padding:.45rem .8rem .45rem 3.4rem;font:600 .62rem var(--body);letter-spacing:.04em;color:var(--mute);background:#1d1d1d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='10'%3E%3Ccircle cx='5' cy='5' r='4' fill='%23e5222f'/%3E%3Ccircle cx='21' cy='5' r='4' fill='%23c9a14b'/%3E%3Ccircle cx='37' cy='5' r='4' fill='%2336b36b'/%3E%3C/svg%3E") no-repeat .8rem 50%}
-.nr__poster{right:0;top:42%;width:37%;z-index:3;transform:rotate(3.5deg)}
-.nr__brand-s{left:1%;top:55%;width:29%;z-index:2;transform:rotate(-3deg)}
-.nr__type{left:33%;top:63%;width:30%;z-index:2;transform:rotate(-1deg)}
+.nrc{min-width:0;outline:none}
+.nrc__stage{position:relative;height:0;padding-bottom:78%;perspective:1500px;touch-action:pan-y}
+.nrc__stage li{position:absolute;left:50%;top:50%;width:44%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;will-change:transform}
+.nrc__stage li[data-pos="0"]{transform:translate(-50%,-50%) scale(1);z-index:3}
+.nrc__stage li[data-pos="-1"]{transform:translate(-50%,-50%) translateX(-84%) rotateY(30deg) scale(.78);z-index:2;filter:brightness(.62)}
+.nrc__stage li[data-pos="1"]{transform:translate(-50%,-50%) translateX(84%) rotateY(-30deg) scale(.78);z-index:2;filter:brightness(.62)}
+.nrc__stage .pg{aspect-ratio:4/5;border-radius:.9rem;border:1px solid rgba(246,236,228,.14);box-shadow:0 26px 60px rgba(0,0,0,.65);background:#0c0c0c;transition:box-shadow .5s,border-color .5s}
+.nrc__stage .pg img{width:100%;height:100%;object-fit:cover;transition:none}.nrc__stage .pg:hover img{transform:none}
+.nrc__stage li[data-pos="0"] .pg{border-color:rgba(214,170,98,.9);box-shadow:0 0 0 1px rgba(214,170,98,.5),0 0 46px rgba(214,170,98,.42),0 30px 70px rgba(0,0,0,.7)}
+.nrc__stage li:not([data-pos="0"]) .pg{cursor:pointer}
+.nrc__arr{position:absolute;top:50%;z-index:6;width:2.8rem;height:2.8rem;margin-top:-1.4rem;border-radius:50%;border:1.5px solid rgba(246,236,228,.55);background:rgba(10,10,10,.55);color:var(--cream);font-size:1.1rem;cursor:pointer;transition:.25s;backdrop-filter:blur(4px)}
+.nrc__arr:hover{background:var(--red);border-color:var(--red)}.nrc__prev{left:0}.nrc__next{right:0}
+.nrc__labs{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;text-align:center;gap:.5rem;margin-top:.6rem}
+.nrc__labs span{font:600 .9rem var(--body);color:var(--mute);padding:.3rem 0;border-bottom:1.5px solid rgba(229,34,47,.7);justify-self:center;transition:.3s}
+.nrc__labs span.is-c{color:#f3e2bd;border:1.5px solid rgba(214,170,98,.85);border-radius:999px;padding:.55rem 1.3rem;background:rgba(214,170,98,.1);box-shadow:0 0 24px rgba(214,170,98,.2)}
+.nrc__dots{display:flex;justify-content:center;gap:.6rem;margin-top:1.1rem}
+.nrc__dots button{width:.6rem;height:.6rem;padding:0;border:0;border-radius:50%;background:rgba(246,236,228,.28);cursor:pointer;transition:.3s}.nrc__dots button.on{background:#d6aa62;transform:scale(1.25)}
+.nrs{margin:0 0 1rem;width:100%;border:1px solid var(--line);border-radius:.8rem;background:#0c0c0c;box-shadow:0 22px 55px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.nrs::before{content:"muzirispost.com";display:block;padding:.45rem .8rem .45rem 3.4rem;font:600 .66rem var(--body);letter-spacing:.04em;color:var(--mute);background:#1d1d1d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='10'%3E%3Ccircle cx='5' cy='5' r='4' fill='%23e5222f'/%3E%3Ccircle cx='21' cy='5' r='4' fill='%23c9a14b'/%3E%3Ccircle cx='37' cy='5' r='4' fill='%2336b36b'/%3E%3C/svg%3E") no-repeat .8rem 50%}
+.nrs:hover{transform:translateY(-5px);border-color:rgba(229,34,47,.6);box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 44px rgba(229,34,47,.22)}
+.nrs img{width:100%;height:auto;transition:none}.nrs:hover img{transform:none}
+@media(max-width:560px){.nrc__stage{padding-bottom:92%}.nrc__stage li{width:44%}.nrc__arr{width:2.3rem;height:2.3rem;margin-top:-1.15rem}.nrc__labs span{font-size:.75rem}.nrc__labs span.is-c{padding:.45rem .8rem}}
+@media(prefers-reduced-motion:reduce){.nrc__stage li{transition:none}}
 .nr__note{max-width:1300px;margin:2.2rem auto 0;display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 1.3rem;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:.3rem .9rem .9rem .3rem;background:rgba(246,236,228,.04);font-size:.9rem;line-height:1.65;color:var(--mute)}
 .nr__note b{color:var(--cream);font:400 1.15rem/1.3 var(--disp);letter-spacing:.06em;text-transform:uppercase;flex:none}
 .nr__cta{margin-top:1.6rem}
-@media(min-width:860px){.nr{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3.5rem}}
+@media(min-width:860px){.nr{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:3rem;align-items:start}}
 @media(max-width:859px){.nr__stage{order:-1}}
 @media(max-width:560px){.nr__chips{grid-template-columns:1fr}.nr__note{flex-direction:column;gap:.4rem}.nr__tick span{font-size:1.05rem}}
 @media(prefers-reduced-motion:reduce){.nr__tick div,.nr__live::before{animation:none}}
@@ -476,7 +488,12 @@ section.tools>.tools__note{max-width:1300px;margin:0 auto 3rem;color:var(--mute)
           <ul class="nr__chips"><li><b>01</b>Brand identity and visual design</li><li><b>02</b>News graphics and layouts</li><li><b>03</b>Typography and visual presentation</li><li><b>04</b>Website design</li><li><b>05</b>Social media design</li></ul>
           <a class="btn btn--red nr__cta" href="https://muzirispost.com" target="_blank" rel="noopener">Visit Muziris Post <span aria-hidden="true">→</span></a>
         </div>
-        <ul class="nr__stage reveal" data-r="s" aria-label="Muziris Post design samples. Click to open."><li class="nr__site-s"><button type="button" class="pg" data-open data-group="news" data-title="Muziris Post website" data-cat="Website design" data-desc="The Muziris Post homepage: top stories, latest news and a clean editorial layout." data-src="newsroom-site.jpg" aria-label="Open Muziris Post website"><img src="newsroom-site.jpg" alt="Muziris Post website homepage" width="1400" height="915" loading="lazy" draggable="false"></button></li><li class="nr__brand-s"><button type="button" class="pg" data-open data-group="news" data-title="Brand identity" data-cat="Brand identity" data-desc="Logo, colour palette and typefaces for Muziris Post." data-src="newsroom-brand.jpg" aria-label="Open Brand identity"><img src="newsroom-brand.jpg" alt="Muziris Post brand identity board" width="1100" height="1412" loading="lazy" draggable="false"></button></li><li class="nr__type"><button type="button" class="pg" data-open data-group="news" data-title="Poster typography" data-cat="Typography" data-desc="The type system used across Muziris Post posters." data-src="newsroom-type.jpg" aria-label="Open Poster typography"><img src="newsroom-type.jpg" alt="Muziris Post poster typography guide" width="1300" height="1167" loading="lazy" draggable="false"></button></li><li class="nr__poster"><button type="button" class="pg" data-open data-group="news" data-title="News poster" data-cat="Social media design" data-desc="A news poster layout with headline, summary, date and location." data-src="newsroom-poster.jpg" aria-label="Open News poster"><img src="newsroom-poster.jpg" alt="Muziris Post news poster" width="1000" height="1250" loading="lazy" draggable="false"></button></li></ul>
+        <div class="nr__stage nrc reveal" data-r="s" id="nrc" tabindex="0" role="group" aria-label="Muziris Post design samples. Use the arrow keys to browse.">
+          <button type="button" class="pg nrs" data-open data-group="newssite" data-title="Muziris Post website" data-cat="Website design" data-desc="The Muziris Post homepage: top stories, latest news and a clean editorial layout." data-src="newsroom-site.jpg" aria-label="Open Muziris Post website"><img src="newsroom-site.jpg" alt="Muziris Post website homepage" width="1400" height="915" loading="lazy" draggable="false"></button>
+          <div class="nrc__stage"><ul id="nrcList"><li><button type="button" class="pg" data-open data-group="news" data-title="Brand Identity" data-cat="Brand identity" data-desc="Logo, colour palette and typefaces for Muziris Post." data-src="newsroom-brand.jpg" data-label="Brand Identity" aria-label="Open Brand Identity"><img src="newsroom-brand.jpg" alt="Muziris Post brand identity board" width="1000" height="1250" loading="lazy" draggable="false"></button></li><li><button type="button" class="pg" data-open data-group="news" data-title="Typography Guide" data-cat="Typography" data-desc="The type system used across Muziris Post posters." data-src="newsroom-type.jpg" data-label="Typography Guide" aria-label="Open Typography Guide"><img src="newsroom-type.jpg" alt="Muziris Post poster typography guide" width="1000" height="1250" loading="lazy" draggable="false"></button></li><li><button type="button" class="pg" data-open data-group="news" data-title="News Poster" data-cat="Social media design" data-desc="A news poster as posted on Instagram: headline, summary, date and location." data-src="newsroom-poster.jpg" data-label="News Poster" aria-label="Open News Poster"><img src="newsroom-poster.jpg" alt="Muziris Post news poster" width="1000" height="1250" loading="lazy" draggable="false"></button></li></ul><button type="button" class="nrc__arr nrc__prev" aria-label="Previous">←</button><button type="button" class="nrc__arr nrc__next" aria-label="Next">→</button></div>
+          <div class="nrc__labs" aria-hidden="true"><span></span><span class="is-c"></span><span></span></div>
+          <div class="nrc__dots"><button type="button" aria-label="Show Brand Identity"></button><button type="button" aria-label="Show Typography Guide"></button><button type="button" aria-label="Show News Poster"></button></div>
+        </div>
       </div>
       <p class="nr__note reveal" data-r="up2"><b>Note</b><span>I don’t write the news articles myself. Writing isn’t my field, so I use AI assistance to prepare the written content based on information from publicly available news sources. My focus is on the visual design, presentation and publishing of the news.</span></p>
     </section>
@@ -898,5 +915,31 @@ if(!reduce&&matchMedia('(pointer:fine)').matches){
 }
 })();
 </script>
+<script>(function(){
+var box=document.getElementById('nrc');if(!box)return;
+var lis=[].slice.call(box.querySelectorAll('#nrcList>li')),labs=box.querySelectorAll('.nrc__labs span'),dots=box.querySelectorAll('.nrc__dots button'),n=lis.length,cur=1,swiped=false;
+function pos(i){return((i-cur+1)%n+n)%n-1;}
+function render(){
+  lis.forEach(function(l,i){var p=pos(i);l.dataset.pos=p;var b=l.firstChild;b.tabIndex=p===0?0:-1;});
+  var L=lis[((cur-1)%n+n)%n],C=lis[cur],R=lis[(cur+1)%n];
+  labs[0].textContent=L.firstChild.dataset.label;labs[1].textContent=C.firstChild.dataset.label;labs[2].textContent=R.firstChild.dataset.label;
+  dots.forEach(function(d,i){d.classList.toggle('on',i===cur);});
+}
+function go(d){cur=((cur+d)%n+n)%n;render();}
+box.querySelector('.nrc__prev').addEventListener('click',function(){go(-1);});
+box.querySelector('.nrc__next').addEventListener('click',function(){go(1);});
+dots.forEach(function(d,i){d.addEventListener('click',function(){cur=i;render();});});
+box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(-1);e.preventDefault();}if(e.key==='ArrowRight'){go(1);e.preventDefault();}});
+/* side cards come to the centre first; only the centre card opens the viewer */
+box.querySelector('.nrc__stage').addEventListener('click',function(e){
+  var b=e.target.closest('.pg');if(!b)return;var l=b.parentNode,i=lis.indexOf(l);
+  if(swiped){e.stopPropagation();e.preventDefault();swiped=false;return;}
+  if(i!==cur){e.stopPropagation();e.preventDefault();cur=i;render();}
+},true);
+var sx=null;
+box.addEventListener('pointerdown',function(e){sx=e.clientX;swiped=false;});
+box.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>45){swiped=true;go(dx<0?1:-1);setTimeout(function(){swiped=false;},60);}});
+render();
+})();</script>
 </body>
 </html>
