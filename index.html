@@ -484,7 +484,15 @@ h2{text-wrap:balance}
 :focus-visible{outline:2px solid var(--red);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
-<style>.jelly:not(.is-on){opacity:0!important;transition:none!important}</style>
+<style>.jelly:not(.is-on){opacity:0!important}</style>
+<style>
+@media(min-width:1025px){
+.hero__stage{aspect-ratio:auto;height:calc(var(--sw)*.5957)}
+.hero__stage .hero__bg,.hero__stage .jelly{top:0;bottom:auto;height:50cqw}
+.hero__stage::before{background:radial-gradient(ellipse 30% 36% at 25% 30%,color-mix(in srgb,var(--hero-bg) 62%,transparent),transparent)}
+}
+@media(max-width:1024px){.sheet>#magazine>h2{margin-bottom:.8rem!important}.sheet>#magazine .mag{margin-top:0}.sheet>#magazine .kicker{margin-top:0}}
+</style>
 </head>
 <body>
 <div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><svg width="0" height="0"><filter id="lens" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="1" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg></div>
@@ -714,7 +722,7 @@ function jelly(canvas,img,strength,fx,fy){
     try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);}catch(e){return;}
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    ok=true;size();draw();
+    ok=true;canvas.classList.add('is-on');size();draw();
   }
   function size(){
     var r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
@@ -727,13 +735,13 @@ function jelly(canvas,img,strength,fx,fy){
     gl.uniform2f(U('s'),sx,sy);gl.uniform2f(U('f'),fx,fy);gl.uniform2f(U('m'),mx,my);gl.uniform1f(U('e'),en);gl.uniform1f(U('k'),(performance.now()-t0)/1000);gl.uniform1f(U('a'),cw);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
-  function loop(){en*=.95;draw();if(en>.01){requestAnimationFrame(loop);}else{en=0;go=false;canvas.classList.remove('is-on');}}
-  function poke(x,y,amt){var r=canvas.getBoundingClientRect();mx=(x-r.left)/r.width;my=(y-r.top)/r.height;en=Math.min(1.2,en+amt);if(!go&&ok){go=true;draw();canvas.classList.add('is-on');requestAnimationFrame(loop);}}
+  function loop(){en*=.95;draw();if(en>.01){requestAnimationFrame(loop);}else{en=0;draw();go=false;}}
+  function poke(x,y,amt){var r=canvas.getBoundingClientRect();mx=(x-r.left)/r.width;my=(y-r.top)/r.height;en=Math.min(1.2,en+amt);if(!go&&ok){go=true;requestAnimationFrame(loop);}}
   var last=0;
   addEventListener('pointermove',function(e){var r=canvas.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)return;var n=performance.now();if(n-last<30)return;last=n;poke(e.clientX,e.clientY,strength);},{passive:true});
   canvas.addEventListener('pointerdown',function(e){poke(e.clientX,e.clientY,1);});
   addEventListener('resize',function(){if(ok){size();draw();}});
-  new MutationObserver(function(){ok=false;en=0;canvas.classList.remove('is-on');}).observe(document.documentElement,{attributeFilter:['data-theme']});
+  new MutationObserver(function(){ok=false;en=0;canvas.classList.remove('is-on');setTimeout(function(){if(img.complete&&img.naturalWidth)load();},900);}).observe(document.documentElement,{attributeFilter:['data-theme']});
   img.addEventListener('load',load);if(img.complete&&img.naturalWidth)load();
 }
 jelly($('#heroJelly'),$('#heroImg'),.35,.62,.5);jelly($('#aboutJelly'),$('#aboutImg'),.5);
