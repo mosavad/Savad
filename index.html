@@ -509,6 +509,10 @@ h2{text-wrap:balance}
 </style>
 <style>@media(min-width:1025px){.hero .hero__stage .stats .stats__row{box-shadow:0 76px 0 color-mix(in srgb,var(--hero-bg) 92%,transparent),0 152px 0 color-mix(in srgb,var(--hero-bg) 92%,transparent)}}</style>
 <style>@media(max-width:700px){.hero .hero__tag span{display:block!important}}</style>
+<style>@media(min-width:1025px){
+.hero__roles,.hero__name,.hero__tag{text-shadow:none!important}
+.hero__stage .hero__bg,.hero__stage .jelly{height:calc(100% - max(2rem + 76px,max(7.2vw,14.4svh)))!important;object-position:100% 100%!important}
+}</style>
 </head>
 <body>
 <div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><svg width="0" height="0"><filter id="lens" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="1" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg></div>
@@ -521,7 +525,7 @@ h2{text-wrap:balance}
 <main id="top">
   <section class="hero" aria-labelledby="heroName">
     <div class="hero__stage">
-    <picture><source id="heroSrcDesk" media="(min-width:1025px)" srcset="hero-v2-dark-desktop.webp" width="2400" height="1200"><source id="heroSrcMob" media="(max-width:700px)" srcset="hero-v3-dark-mobile.webp" width="1080" height="1920"><img class="hero__bg" id="heroImg" src="hero-v2-dark-desktop.webp" alt="" width="2400" height="1200" fetchpriority="high"></picture><canvas class="jelly" id="heroJelly" aria-hidden="true"></canvas>
+    <picture><source id="heroSrcDesk" media="(min-width:1025px)" srcset="hero-v3-dark-desktop.webp" width="2400" height="1200"><source id="heroSrcMob" media="(max-width:700px)" srcset="hero-v3-dark-mobile.webp" width="1080" height="1920"><img class="hero__bg" id="heroImg" src="hero-v3-dark-desktop.webp" alt="" width="2400" height="1200" fetchpriority="high"></picture><canvas class="jelly" id="heroJelly" aria-hidden="true"></canvas>
     <div class="hero__copy" id="heroCopy">
       <ul class="hero__roles"><li>Designer</li><li>Illustrator</li><li>Editor</li></ul>
       <h1 class="hero__name" id="heroName">Savad<i>.</i></h1>
@@ -616,7 +620,7 @@ h2{text-wrap:balance}
       <p class="tools__note reveal" data-r="up">Some of these tools I know well, others I’m still learning, and I’m always improving.</p>
       <div class="tools__grid">
         <div class="reveal" data-r="up2"><h3><span><b>01.</b> <em>Graphic &amp; Editorial Design</em></span></h3><ul><li><span class="ico" style="--c:#31a8ff">Ps</span>Adobe Photoshop</li><li><span class="ico" style="--c:#ff9a00">Ai</span>Adobe Illustrator</li><li><span class="ico" style="--c:#ff3366">Id</span>Adobe InDesign</li></ul></div>
-        <div class="reveal" data-r="up"><h3><span><b>02.</b> <em>Illustration &amp; Art</em></span></h3><ul><li><span class="ico" style="--c:#4fd1c5">Pc</span>Procreate</li><li><span class="ico" style="--c:#f6ece4">Td</span>Traditional Drawing</li><li><span class="ico" style="--c:#f6ece4">Cg</span>Calligraphy</li></ul></div>
+        <div class="reveal" data-r="up"><h3><span><b>02.</b> <em>Illustration &amp; Art</em></span></h3><ul><li><span class="ico" style="--c:#4fd1c5">Pc</span>Procreate</li><li><span class="ico" style="--c:var(--cream)">Td</span>Traditional Drawing</li><li><span class="ico" style="--c:var(--cream)">Cg</span>Calligraphy</li></ul></div>
         <div class="reveal" data-r="r"><h3><span><b>03.</b> <em>Video Editing</em></span></h3><ul><li><span class="ico" style="--c:#9999ff">Pr</span>Adobe Premiere Pro</li></ul></div>
         <div class="reveal" data-r="l"><h3><span><b>04.</b> <em>UI/UX &amp; Web Design</em></span></h3><ul><li><span class="ico" style="--c:#a259ff">Fg</span>Figma</li></ul></div>
         </div>
@@ -1054,7 +1058,7 @@ render();
       fav.setAttribute('href',"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='"+bg+"'/%3E%3Ctext x='32' y='47' font-size='44' text-anchor='middle' fill='"+fg+"' font-family='Impact,sans-serif'%3ES%3C/text%3E%3C/svg%3E");
     }
     if(hDesk&&hMob&&hImg){
-      var nextDesk=t==='dark'?'hero-v2-dark-desktop.webp':'hero-v2-light-desktop.webp';
+      var nextDesk=t==='dark'?'hero-v3-dark-desktop.webp':'hero-v3-light-desktop.webp';
       var nextMob=t==='dark'?'hero-v3-dark-mobile.webp':'hero-v3-light-mobile.webp';
       if(hDesk.getAttribute('srcset')!==nextDesk)hDesk.setAttribute('srcset',nextDesk);
       if(hMob.getAttribute('srcset')!==nextMob)hMob.setAttribute('srcset',nextMob);
