@@ -534,12 +534,8 @@ html body .hero #heroStats dd{grid-area:auto!important;order:2!important;margin:
 html body .hero #heroStats .sp{position:fixed!important;left:12px!important;right:12px!important;bottom:12px!important;top:auto!important;width:auto!important;margin:0!important;transform:none!important;z-index:60}
 html body .hero #heroStats .sp .sp__card{max-height:66svh;overflow-y:auto}
 html body .hero::before,html body .hero::after,html body .hero .hero__stage::before,html body .hero .hero__stage::after{display:none!important}
-html body .hero{position:relative!important;visibility:visible!important;--fade:1!important;--z:1!important}
-html body .hero .hero__copy,html body .hero #heroStats{opacity:1!important}
-html body .hero .hero__copy{translate:none}
-html body .sheet>section,html body .sheet>footer{position:relative!important;top:0!important;margin-bottom:0!important;min-height:0!important;--fill:0px!important;--z:1!important;transform:none!important;filter:none!important;opacity:1!important}
-html body .sheet>section{padding-top:3.2rem!important;padding-bottom:2.4rem!important}
-html body .sheet>footer{padding-top:3.2rem!important}
+html body .sheet>section,html body .sheet>footer{min-height:0!important}
+html body .sheet>section{padding-top:max(5.2rem,var(--pt,0px))!important;padding-bottom:2.4rem!important}
 }</style>
 </head>
 <body>
@@ -838,6 +834,7 @@ function stack(){
     s.style.top=(h>vh+2?vh-h:0)+'px';
     s.style.marginBottom=tall?hold+'px':'';
     s.style.setProperty('--fill',tall?'160px':'0px');
+    if(innerWidth<=700){s.style.top=(vh-h)+'px';s.style.marginBottom='';s.style.setProperty('--fill','0px');}
   });
 }
 /* education block: sits under the photo (two columns) or just above the resume button (one column) */
